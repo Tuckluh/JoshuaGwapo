@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Question — QuizMaster</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="quiz-page">
+
+  <div class="quiz-layout">
+
+    <header class="quiz-header">
+      <a href="/" class="quiz-logo">⚡ QuizMaster</a>
+      <div class="header-progress">
+        Question <strong th:text="${questionNumber}"></strong>
+        of <strong th:text="${totalQuestions}"></strong>
+      </div>
+    </header>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" th:style="'width:' + ${progress} + '%'"></div>
+    </div>
+
+    <main class="quiz-main">
+      <div class="question-card" id="questionCard">
+
+        <div class="question-badge"
+             th:text="'Question ' + ${questionNumber}"></div>
+
+        <h2 class="question-text" th:text="${question.text}"></h2>
+
+        <form action="/answer" method="post" id="answerForm">
+          <input type="hidden" name="questionId" th:value="${question.id}">
+
+          <div class="options-grid">
+            <label class="option-label"
+                   th:each="opt, iter : ${question.options}">
+              <input type="radio" name="selectedAnswer"
+                     th:value="${iter.index}" class="option-radio">
+              <div class="option-card">
+                <span class="option-letter"
+                      th:text="${iter.index == 0 ? 'A' :
+                                 iter.index == 1 ? 'B' :
+                                 iter.index == 2 ? 'C' : 'D'}"></span>
+                <span class="option-text" th:text="${opt}"></span>
+                <span class="option-check">✓</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="question-footer">
+            <button type="submit" class="next-btn" id="nextBtn" disabled>
+              <span th:text="${isLast} ? 'See Results' : 'Next Question'"></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+
+            <div class="question-counter-dots">
+              <span th:each="i : ${#numbers.sequence(1, totalQuestions)}"
+                    class="dot"
+                    th:classappend="${i < questionNumber}  ? ' done'    :
+                                    (${i == questionNumber} ? ' current' : '')">
+              </span>
+            </div>
+          </div>
+        </form>
+
+      </div>
+    </main>
+  </div>
+
+  <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

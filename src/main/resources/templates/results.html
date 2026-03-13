@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results — QuizMaster</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="results-page">
+
+  <div class="bg-orbs results-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="results-layout">
+
+    <header class="quiz-header">
+      <a href="/" class="quiz-logo">⚡ QuizMaster</a>
+    </header>
+
+    <main class="results-main">
+
+      <!-- ── Score hero ──────────────────────────────────── -->
+      <div class="score-hero">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle class="ring-bg"   cx="60" cy="60" r="52"/>
+            <circle class="ring-fill" cx="60" cy="60" r="52"
+                    th:style="'stroke-dashoffset: '
+                      + (326 - (326 * __${quiz.score}__ / __${quiz.totalQuestions}__))
+                      + 'px'"/>
+          </svg>
+          <div class="score-center">
+            <span class="score-fraction">
+              <strong th:text="${quiz.score}"></strong>
+              <small th:text="'/' + ${quiz.totalQuestions}"></small>
+            </span>
+            <span class="score-pct" th:text="${quiz.scorePercentage} + '%'"></span>
+          </div>
+        </div>
+
+        <div class="score-info">
+          <div class="grade-badge" th:text="${quiz.grade}"></div>
+          <h1 class="score-message" th:text="${quiz.gradeMessage}"></h1>
+        </div>
+      </div>
+
+      <!-- ── Answer review ───────────────────────────────── -->
+      <h2 class="review-title">Answer Review</h2>
+
+      <div class="review-list">
+        <div th:each="q, iter : ${questions}"
+             class="review-item"
+             th:classappend="${quiz.wasAnswerCorrect(q.id)} ? ' correct' : ' incorrect'">
+
+          <div class="review-item-header">
+            <div class="review-num" th:text="${iter.index + 1}"></div>
+            <div class="review-status-icon">
+              <span th:if="${quiz.wasAnswerCorrect(q.id)}">✓</span>
+              <span th:unless="${quiz.wasAnswerCorrect(q.id)}">✗</span>
+            </div>
+          </div>
+
+          <p class="review-question" th:text="${q.text}"></p>
+
+          <div class="review-answers">
+            <div th:each="opt, oi : ${q.options}"
+                 class="answer-row"
+                 th:classappend="${oi.index == q.correctAnswerIndex}
+                                    ? ' answer-correct'
+                                    : (${oi.index == quiz.getUserAnswerIndex(q.id)
+                                        and oi.index != q.correctAnswerIndex}
+                                       ? ' answer-wrong' : '')">
+              <span class="answer-letter"
+                    th:text="${oi.index == 0 ? 'A' :
+                               oi.index == 1 ? 'B' :
+                               oi.index == 2 ? 'C' : 'D'}"></span>
+              <span class="answer-text" th:text="${opt}"></span>
+              <span class="answer-tag"
+                    th:if="${oi.index == q.correctAnswerIndex}">Correct</span>
+              <span class="answer-tag answer-tag-wrong"
+                    th:if="${oi.index == quiz.getUserAnswerIndex(q.id)
+                             and oi.index != q.correctAnswerIndex}">Your answer</span>
+            </div>
+          </div>
+
+          <div class="review-explanation" th:if="${q.explanation != null}">
+            <span class="explain-icon">💡</span>
+            <p th:text="${q.explanation}"></p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── Actions ─────────────────────────────────────── -->
+      <div class="results-actions">
+        <form action="/restart" method="post">
+          <button type="submit" class="play-again-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5">
+              <path d="M1 4v6h6M23 20v-6h-6"/>
+              <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36
+                       A9 9 0 0 1 3.51 15"/>
+            </svg>
+            Play Again
+          </button>
+        </form>
+      </div>
+
+    </main>
+  </div>
+
+  <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

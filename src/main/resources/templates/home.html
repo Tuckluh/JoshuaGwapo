@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizMaster — Test Your Knowledge</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="home-page">
+
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="home-container">
+    <div class="home-card">
+
+      <div class="logo-area">
+        <span class="logo-icon">⚡</span>
+        <h1 class="logo-title">QuizMaster</h1>
+        <p class="logo-sub">Test your knowledge — questions shuffle every round</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-chip">
+          <span class="stat-num" th:text="${totalAvailable}">12</span>
+          <span class="stat-label">Questions</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Choices each</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Replays</span>
+        </div>
+      </div>
+
+      <form action="/start" method="post" class="start-form">
+        <label class="form-label">How many questions?</label>
+        <div class="question-count-selector">
+          <label class="count-option">
+            <input type="radio" name="questionCount" value="5">
+            <span class="count-btn">5 <small>Quick</small></span>
+          </label>
+          <label class="count-option">
+            <input type="radio" name="questionCount" value="8" checked>
+            <span class="count-btn">8 <small>Standard</small></span>
+          </label>
+          <label class="count-option">
+            <input type="radio" name="questionCount" value="12">
+            <span class="count-btn">12 <small>Full</small></span>
+          </label>
+        </div>
+
+        <button type="submit" class="start-btn">
+          <span>Start Quiz</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="topics-preview">
+        <p class="topics-label">Topics include</p>
+        <div class="topic-tags">
+          <span class="tag">🌍 Geography</span>
+          <span class="tag">🔬 Science</span>
+          <span class="tag">🎨 Art</span>
+          <span class="tag">📅 History</span>
+          <span class="tag">💻 Technology</span>
+          <span class="tag">🧮 Math</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script th:src="@{/js/app.js}"></script>
+</body>
+</html>
